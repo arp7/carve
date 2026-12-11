@@ -6,9 +6,15 @@ A fast, safety-first terminal UI (TUI) for mirroring one folder to another (`SOU
 
 ---
 
-## Download
+## Download & Install
 
-Grab the standalone **`carve.exe`** (Windows) or macOS/Linux archive from the **Releases** page—no installation or runtime required. *(Prebuilt binaries are unsigned, so Windows SmartScreen may ask you to click **More info → Run anyway**.)*
+Grab the standalone **`carve.exe`** (Windows) or macOS/Linux archive from the **[Releases](https://github.com/arp7/carve/releases)** page—no installation or runtime required. *(Prebuilt binaries are unsigned, so Windows SmartScreen may ask you to click **More info → Run anyway**.)*
+
+Or build from source (requires Rust 1.88+):
+
+```powershell
+cargo install --git https://github.com/arp7/carve --locked
+```
 
 ## Usage
 
@@ -62,3 +68,9 @@ Every status uses both a **distinct symbol/label** and a **color**, and destruct
 `carve` never writes or deletes without showing you the plan first, blocks nested or identical source/destination paths (including via symlinks and NTFS junctions), stages every copy atomically before swapping, and runs deletions last.
 
 For full details on **Safety Guarantees**, **Native IO Architecture**, and **Building & Testing**, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
+
+---
+
+## License
+
+Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** — see [LICENSE.txt](LICENSE.txt) for details.

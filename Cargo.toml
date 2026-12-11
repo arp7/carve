@@ -2,8 +2,11 @@
 name = "carve"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.88"
 description = "High-performance, safety-first directory mirroring TUI"
-license = "MIT"
+license = "AGPL-3.0"
+repository = "https://github.com/arp7/carve"
+readme = "README.md"
 
 [dependencies]
 ratatui = "0.30"

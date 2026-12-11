@@ -57,7 +57,7 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           $bin = "target\${{ matrix.target }}\release\${{ matrix.bin }}"
           Copy-Item $bin "dist\carve.exe"
-          Compress-Archive -Path $bin, "README.md" -DestinationPath "dist\carve-${{ matrix.asset_suffix }}.zip"
+          Compress-Archive -Path $bin, "README.md", "LICENSE.txt" -DestinationPath "dist\carve-${{ matrix.asset_suffix }}.zip"
 
       - name: Package artifacts (Unix)
         if: matrix.archive == 'tar.gz'
@@ -65,7 +65,7 @@ jobs:
         run: |
           mkdir -p dist stage
           cp "target/${{ matrix.target }}/release/${{ matrix.bin }}" stage/
-          cp README.md stage/
+          cp README.md LICENSE.txt stage/
           tar -czf "dist/carve-${{ matrix.asset_suffix }}.tar.gz" -C stage .
 
       - name: Upload build artifacts

@@ -44,22 +44,39 @@ Small files and large files have different bottlenecks—small files are syscall
 
 ### Standard (MSVC on Windows, Linux, or macOS)
 
+Requires Rust **1.88+** (and Visual Studio C++ Build Tools on Windows):
+
 ```powershell
-cargo test
-cargo build --release
+cargo test --locked
+cargo build --release --locked
 ```
 
 ### Windows without Visual Studio Build Tools (`x86_64-pc-windows-gnullvm`)
 
-If you installed Rust's GNU toolchain instead of Visual Studio C++ Build Tools:
+If you do not have Visual Studio C++ Build Tools (or MSYS2/MinGW-w64) installed, you can build using Rust's `x86_64-pc-windows-gnu` toolchain with the `x86_64-pc-windows-gnullvm` target and `rust-lld.exe`.
+
+Because `winapi` links against a few Windows import libraries not bundled in `gnullvm`'s `self-contained` folder, the snippet below stages them directly from Cargo's crate cache into `target\gnullvm-libs` before building:
 
 ```powershell
+# 1. Install the GNU toolchain and gnullvm target (one-time)
+rustup toolchain install stable-x86_64-pc-windows-gnu
+rustup +stable-x86_64-pc-windows-gnu target add x86_64-pc-windows-gnullvm
+
+# 2. Fetch crates and stage the 6 winapi import libraries into target\gnullvm-libs
+cargo fetch --locked --target x86_64-pc-windows-gnullvm
+New-Item -ItemType Directory -Force target\gnullvm-libs | Out-Null
+$winapiLib = (Get-ChildItem "$env:USERPROFILE\.cargo\registry\src\*\winapi-x86_64-pc-windows-gnu-*\lib" | Select-Object -First 1).FullName
+foreach ($lib in @("advapi32", "cfgmgr32", "gdi32", "msimg32", "opengl32", "winspool")) {
+    Copy-Item "$winapiLib\libwinapi_$lib.a" "target\gnullvm-libs\lib$lib.a"
+}
+
+# 3. Run tests and build the release binary
 $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:USERPROFILE\.rustup\toolchains\stable-x86_64-pc-windows-gnu\lib\rustlib\x86_64-pc-windows-gnu\bin;" + $env:PATH
 $env:CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER = "rust-lld.exe"
 $env:CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_RUSTFLAGS = "-C link-self-contained=yes -L native=target\gnullvm-libs"
 
-cargo +stable-x86_64-pc-windows-gnu test --target x86_64-pc-windows-gnullvm
-cargo +stable-x86_64-pc-windows-gnu build --release --target x86_64-pc-windows-gnullvm
+cargo +stable-x86_64-pc-windows-gnu test --locked --target x86_64-pc-windows-gnullvm
+cargo +stable-x86_64-pc-windows-gnu build --release --locked --target x86_64-pc-windows-gnullvm
 ```
 
 ---
@@ -68,4 +85,3 @@ cargo +stable-x86_64-pc-windows-gnu build --release --target x86_64-pc-windows-g
 
 - [README.md](README.md) — Quick start and UI color guide
 - [SPEC.md](SPEC.md) — Full design specification
-- [mockups/preview.html](mockups/preview.html) — Interactive browser mockup prototype

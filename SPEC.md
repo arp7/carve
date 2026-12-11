@@ -41,9 +41,14 @@ carve <SOURCE> <DESTINATION> [OPTIONS]
 | `--max-delete-pct <N>` | `20` | Deletion percentage of destination files that triggers the High-Impact Confirmation Gate (`0`–`100`). |
 | `--max-delete-count <N>` | `500` | Deletion file count that triggers the High-Impact Confirmation Gate. |
 | `--exclude <glob>` | *(none)* | Repeatable `.gitignore`-style exclusion pattern (matched against relative paths). |
-| `--symlinks <mode>` | `skip` | Reparse point / symlink handling: `skip` (default, safest), `copy-links` (recreate link itself). Following directory symlinks is disallowed by default. |
+| `--symlinks <mode>` | `skip` | Reparse point / symlink handling: `skip` (default and only mode in v1; symlinks and directory junctions are skipped safely). |
 | `--threads <N>` | `auto` | Override automatic IO concurrency tuning. |
 | `--no-direct-io` | `false` | Disable unbuffered Direct IO (`FILE_FLAG_NO_BUFFERING` / `O_DIRECT`) for large files. |
+| `--no-move-detect` | `false` | Disable automatic move/rename detection (treat moves as delete + copy). |
+| `--hydrate-cloud` | `false` | Allow reading cloud-only placeholder files (e.g., OneDrive Files On-Demand) instead of skipping them. |
+| `--theme <mode>` | `default` | Color palette theme: `default`, `accessible` (Okabe-Ito colorblind-safe), or `mono`. |
+| `--no-color` | `false` | Disable all ANSI colors (equivalent to `--theme mono`; also honors `NO_COLOR`). |
+| `--no-state` | `false` | Disable NTFS `ChangeTime` / baseline state cache (pure stateless comparison). |
 | `--log <path>` | auto | Write structured JSONL audit log of every action and error. |
 | `--dry-run` | `false` | Run pre-flight scan and open TUI review in read-only mode (execution disabled). |
 | `--allow-root` | `false` | Explicitly permit a filesystem/drive root as source or destination (still subject to nesting checks). |
@@ -83,7 +88,7 @@ Data loss is the worst possible failure mode. Every check below runs during **Ph
 | Guardrail | Trigger Condition | System Behavior |
 |---|---|---|
 | **Root Path Guard** | `SRC` or `DST` is a drive/volume root (`C:\`, `/`, `\\server\share`) without `--allow-root` | **Hard Block** with clear explanation. |
-| **Empty Source Guard** | `SRC` contains `0` files while `DST` contains `>= 1` files | **Critical Danger Lock**: Banner warns that source may be an unmounted drive/NAS or wrong folder. Requires explicit unlock phrase `WIPE ALL <N> FILES`. |
+| **Empty Source Guard** | `SRC` contains `0` files while `DST` contains `>= 1` files | **Critical Danger Lock**: Banner warns that source may be an unmounted drive/NAS or wrong folder. Requires explicit unlock phrase `WIPE <N>`. |
 | **Destination-Newer Regression** | An existing destination file has a strictly newer `mtime` than the source file (beyond filesystem timestamp granularity tolerance) | Flagged separately with `⚠ DEST NEWER` badge in Review, listed in Warnings & Deletions audit, and highlighted in Confirmation Modal. |
 | **High-Impact Deletion Gate** | Deletions exceed `--max-delete-pct` (default `20%`) OR `--max-delete-count` (default `500`) OR `> 50 GB` | Confirmation modal escalates from simple confirm to typing the exact destination folder name (e.g., `PhotoBackup`). |
 | **Free Space Preflight** | Required disk headroom exceeds destination volume free space (`GetDiskFreeSpaceExW` / `statvfs`) | Displays exact shortfall in Review; blocks start unless space is freed or user opts into `--delete-order before` (if net delta fits). |
@@ -421,12 +426,3 @@ Before any v1.0 release, `carve` must pass automated verification covering every
    - **Small-File Benchmark**: 25,000 × 16 KB files (XMP/metadata workload) — verify Small-File Lane achieves >= 3× speedup over naive single-threaded `std::fs::copy`.
    - **Large-File Benchmark**: 4 × 4 GB files (video/RAW workload) — verify Overlapped Direct IO approaches hardware sequential ceiling while keeping OS page cache growth near zero.
    - **Hybrid Benchmark**: Mixed 10,000 small files + 10 GB large files — verify small files complete without head-of-line blocking behind large files.
-
----
-
-## 9. Screen Mockups Reference
-
-All screen mockups live in [`mockups/`](mockups/README.md):
-- **Interactive HTML Preview**: [`mockups/preview.html`](mockups/preview.html) — Open in any browser to click/keyboard-navigate every screen, expand/collapse folders, test the safety confirmation gate, and run the live execution simulation.
-- **Plain UTF-8 Terminal Mockups**: `mockups/01-scanning.txt` through `mockups/06-summary.txt`.
-- **ANSI True-Color Terminal Mockups**: `mockups/ansi/*.ansi` (viewable directly in Windows Terminal).
