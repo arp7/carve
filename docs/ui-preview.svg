@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460" role="img" aria-label="carve TUI Pre-Flight Plan Preview">
+  <defs>
+    <style>
+      .mono { font-family: "Cascadia Mono", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace; font-size: 13.5px; }
+      .bold { font-weight: 700; }
+      .sm { font-size: 12.5px; }
+      .c-text   { fill: #e6edf3; }
+      .c-muted  { fill: #7d8590; }
+      .c-dim    { fill: #484f58; }
+      .c-accent { fill: #39c5cf; }
+      .c-green  { fill: #3fb950; }
+      .c-blue   { fill: #58a6ff; }
+      .c-purple { fill: #bc8cff; }
+      .c-red    { fill: #f85149; }
+      .c-amber  { fill: #d29922; }
+    </style>
+  </defs>
+
+  <!-- Terminal Window Frame -->
+  <rect x="0" y="0" width="940" height="460" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Window Title Bar -->
+  <rect x="1" y="1" width="938" height="32" rx="9" fill="#161b22"/>
+  <rect x="1" y="22" width="938" height="11" fill="#161b22"/>
+  <line x1="1" y1="33" x2="939" y2="33" stroke="#30363d" stroke-width="1"/>
+  <circle cx="20" cy="17" r="5" fill="#ff5f56"/>
+  <circle cx="38" cy="17" r="5" fill="#ffbd2e"/>
+  <circle cx="56" cy="17" r="5" fill="#27c93f"/>
+  <text x="470" y="21" text-anchor="middle" class="mono sm c-muted">carve "D:\Photos\MasterLibrary" "E:\PhotoBackup"</text>
+
+  <!-- Header (2 calm lines) -->
+  <text x="24" y="60" class="mono">
+    <tspan class="c-accent bold">carve</tspan>
+    <tspan class="c-muted">  ·  Pre-Flight Plan   </tspan>
+    <tspan class="c-dim">│</tspan>
+    <tspan class="c-red">   Delete Mode</tspan>
+  </text>
+  <text x="24" y="80" class="mono">
+    <tspan class="c-text">D:\Photos\MasterLibrary</tspan>
+    <tspan class="c-accent">  →  </tspan>
+    <tspan class="c-text">E:\PhotoBackup</tspan>
+    <tspan class="c-muted">   (SSD/NVMe → SSD/NVMe)</tspan>
+  </text>
+
+  <!-- Hairline 1 -->
+  <line x1="24" y1="92" x2="916" y2="92" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Compact 1-Line Summary Strip -->
+  <text x="24" y="112" class="mono">
+    <tspan class="c-green bold">+23 copy</tspan><tspan class="c-muted"> (1.4 GB)   </tspan>
+    <tspan class="c-blue bold">~2 update</tspan><tspan class="c-muted"> (42 MB)   </tspan>
+    <tspan class="c-purple bold">↪1,240 move</tspan><tspan class="c-muted"> (48.2 GB)   </tspan>
+    <tspan class="c-red bold">-341 delete</tspan><tspan class="c-red"> (14.9 GB)</tspan>
+    <tspan class="c-dim">   │   </tspan>
+    <tspan class="c-muted">Free after: </tspan><tspan class="c-text">390 GB</tspan>
+  </text>
+
+  <!-- Attention Warning Banner (Dest Newer) -->
+  <text x="24" y="134" class="mono sm c-amber bold">▲ ATTENTION: 1 file(s) in DESTINATION are NEWER than SOURCE and would be overwritten — inspect [2] Deletions or [4] Warnings!</text>
+
+  <!-- Tabs -->
+  <text x="24" y="158" class="mono">
+    <tspan class="c-accent bold" text-decoration="underline">1 Overview</tspan>
+    <tspan class="c-muted">    </tspan>
+    <tspan class="c-red">2 Deletions (342)</tspan>
+    <tspan class="c-muted">    </tspan>
+    <tspan class="c-muted">3 Copies/Moves (1,265)</tspan>
+    <tspan class="c-muted">    </tspan>
+    <tspan class="c-amber">4 Warnings (1)</tspan>
+    <tspan class="c-dim">    (14 unchanged folders hidden · [u])</tspan>
+  </text>
+
+  <!-- Hairline 2 -->
+  <line x1="24" y1="170" x2="916" y2="170" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Column Header -->
+  <text x="24" y="190" class="mono sm c-dim" xml:space="preserve">Folder / Path                                         Status    +new ~upd ↪mov -del       Net Size</text>
+
+  <!-- Selected Row Highlight -->
+  <rect x="20" y="199" width="900" height="24" rx="3" fill="#1c2836"/>
+
+  <!-- Row 1: DEL DIR (Bold Red) -->
+  <text x="24" y="216" class="mono" xml:space="preserve"><tspan class="c-red bold">▸ 2025-Old-Exports/ (8 subdirs)                       DEL DIR   -312              </tspan><tspan class="c-red">        -14.6 GB</tspan></text>
+
+  <!-- Row 2: MIXED with deletes (Bold Red folder + Bold Red MIXED - badge!) -->
+  <text x="24" y="242" class="mono" xml:space="preserve"><tspan class="c-red bold">▸ 2026-10-Kyoto/RAW/Selects/                          MIXED -   </tspan><tspan class="c-green">+12 </tspan><tspan class="c-blue">~1 </tspan><tspan class="c-red bold">-29        </tspan><tspan class="c-red">         -284 MB</tspan></text>
+
+  <!-- Row 3: Folder with DEST NEWER (Bold Amber) -->
+  <text x="24" y="268" class="mono" xml:space="preserve"><tspan class="c-amber bold">▾ 2026-11-Patagonia/Video/                            MIXED ▲   </tspan><tspan class="c-blue">~1 </tspan><tspan class="c-amber bold">▲1 NEWER       </tspan><tspan class="c-muted">            +0 B</tspan></text>
+
+  <!-- Row 3a: Expanded file showing DEST NEWER warning -->
+  <text x="24" y="294" class="mono" xml:space="preserve"><tspan class="c-amber">    ▲ C0041_ColorGrade.drp  (DEST newer than SRC!)    NEWER IN DEST               </tspan><tspan class="c-muted">         14.8 MB</tspan></text>
+
+  <!-- Row 4: Pure Directory Move (Purple) -->
+  <text x="24" y="320" class="mono" xml:space="preserve"><tspan class="c-purple">▸ 2026/Iceland/ (from Iceland/)                       MOVE      ↪1,240 (instant)  </tspan><tspan class="c-muted">         48.2 GB</tspan></text>
+
+  <!-- Row 5: ALL NEW (Green) -->
+  <text x="24" y="346" class="mono" xml:space="preserve"><tspan class="c-green">▸ 2026-12-Yosemite/ (2 subdirs)                       ALL NEW   +11               </tspan><tspan class="c-green">        +1.40 GB</tspan></text>
+
+  <!-- Hairline 3 -->
+  <line x1="24" y1="414" x2="916" y2="414" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Footer Keybindings -->
+  <text x="24" y="438" class="mono sm">
+    <tspan class="c-text bold">↑↓</tspan><tspan class="c-muted"> nav   </tspan>
+    <tspan class="c-text bold">Enter</tspan><tspan class="c-muted"> fold/expand   </tspan>
+    <tspan class="c-text bold">c</tspan><tspan class="c-muted"> collapse all   </tspan>
+    <tspan class="c-text bold">d</tspan><tspan class="c-muted"> del mode   </tspan>
+    <tspan class="c-text bold">i</tspan><tspan class="c-muted"> details   </tspan>
+    <tspan class="c-text bold">/</tspan><tspan class="c-muted"> filter   </tspan>
+    <tspan class="c-green bold">P</tspan><tspan class="c-green"> proceed   </tspan>
+    <tspan class="c-text bold">q</tspan><tspan class="c-muted"> quit</tspan>
+  </text>
+</svg>

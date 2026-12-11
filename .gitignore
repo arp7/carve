@@ -1,0 +1,85 @@
+# Rust / Cargo build outputs & temporary files
+# Note: Cargo.lock is intentionally tracked because this is a binary crate
+# and CI/release workflows build with `cargo ... --locked`.
+/target/
+**/*.rs.bk
+*.pdb
+*.dSYM/
+*.crate
+cargo-timing-*.html
+
+# Coverage & profiling artifacts
+*.profraw
+*.profdata
+*.gcda
+*.gcno
+lcov.info
+tarpaulin-report.*
+flamegraph.svg
+perf.data
+perf.data.old
+
+# Local release / packaging staging outputs
+/dist/
+/stage/
+
+# Carve runtime & local test artifacts
+.carve/
+.carve-trash/
+.carve.*.tmp
+carve-*.jsonl
+
+# AI coding assistants & agent state
+.claude/
+.codex/
+.cursor/
+.windsurf/
+.gemini/
+.antigravity/
+.cline/
+.roo/
+.opencode/
+.copilot/
+.agent/
+.agents/
+.aider*
+CLAUDE.local.md
+AGENTS.local.md
+
+# IDEs & editors
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.fleet/
+.zed/
+.vs/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*.swn
+*~
+\#*#
+.#*
+
+# OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Logs, temp files & local environment
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+.env
+.env.*
+!.env.example
